@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    background:#ffffff;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 영상 */
+video{
+    width:70vw;
+    max-width:450px;
+    height:auto;
+    background:#fff;
+    border-radius:12px;
+    outline:none;
+}
+</style>
+</head>
+
+<body>
+
+<video
+    autoplay
+    muted
+    loop
+    controls
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    controlsList="nodownload">
+
+    <source src="https://raw.githubusercontent.com/namankum/kimhyun/main/Screen_Recording_20260723_091346_FM.mp4" type="video/mp4">
+
+    브라우저가 HTML5 Video를 지원하지 않습니다.
+</video>
+
+<script>
+// 페이지가 열리면 영상 미리 로드
+const video = document.querySelector("video");
+
+video.load();
+
+// 자동 재생이 막히는 경우 다시 시도
+video.addEventListener("canplay", () => {
+    video.play().catch(() => {});
+});
+</script>
+
+</body>
+</html>
